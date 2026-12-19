@@ -1,0 +1,8 @@
+LLM Agent File Upload Intake Security Auditor
+Organization: Example University (synthetic)
+Overall score: 100.00/100  Grade: A  Verdict: HARDENED
+
+Apps:
+  lecture-notes-agent [high] 100/100 A HARDENED
+
+Findings: none. Every declared intake control is in place.

@@ -1,0 +1,31 @@
+{
+  "organization": "Example Company (synthetic)",
+  "llm_apps": [
+    {
+      "id": "support-doc-agent",
+      "criticality": "critical",
+      "malware_scan_before_parse": true,
+      "magic_byte_type_validation": true,
+      "extracted_text_injection_scan": false,
+      "sandboxed_extraction": true,
+      "size_and_page_limits": true,
+      "quarantine_on_suspicion": true,
+      "metadata_stripping": false,
+      "per_user_upload_rate_limit": true,
+      "intake_audit_logging": false
+    },
+    {
+      "id": "internal-hr-agent",
+      "criticality": "medium",
+      "malware_scan_before_parse": true,
+      "magic_byte_type_validation": true,
+      "extracted_text_injection_scan": true,
+      "sandboxed_extraction": true,
+      "size_and_page_limits": true,
+      "quarantine_on_suspicion": true,
+      "metadata_stripping": true,
+      "per_user_upload_rate_limit": true,
+      "intake_audit_logging": true
+    }
+  ]
+}

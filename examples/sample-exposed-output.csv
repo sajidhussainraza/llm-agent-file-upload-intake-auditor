@@ -1,0 +1,4 @@
+app_id,key,severity,weight,finding,remediation
+support-doc-agent,extracted_text_injection_scan,critical,16,Extracted text reaches the model unscanned,"Scan extracted text for prompt-injection patterns and treat it as untrusted data, not instructions."
+support-doc-agent,metadata_stripping,medium,7,Document metadata is passed through unstripped,"Strip author, revision and embedded-object metadata before text reaches the model."
+support-doc-agent,intake_audit_logging,medium,6,No audit log of intake decisions,"Log file hash, verdicts and model-context use so an incident can be reconstructed."

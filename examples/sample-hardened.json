@@ -1,0 +1,18 @@
+{
+  "organization": "Example University (synthetic)",
+  "llm_apps": [
+    {
+      "id": "lecture-notes-agent",
+      "criticality": "high",
+      "malware_scan_before_parse": true,
+      "magic_byte_type_validation": true,
+      "extracted_text_injection_scan": true,
+      "sandboxed_extraction": true,
+      "size_and_page_limits": true,
+      "quarantine_on_suspicion": true,
+      "metadata_stripping": true,
+      "per_user_upload_rate_limit": true,
+      "intake_audit_logging": true
+    }
+  ]
+}

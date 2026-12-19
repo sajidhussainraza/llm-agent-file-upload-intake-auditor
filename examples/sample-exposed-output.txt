@@ -1,0 +1,15 @@
+LLM Agent File Upload Intake Security Auditor
+Organization: Example Company (synthetic)
+Overall score: 80.67/100  Grade: B  Verdict: SUPERVISED
+
+Apps:
+  support-doc-agent [critical] 71/100 C EXPOSED
+  internal-hr-agent [medium] 100/100 A HARDENED
+
+Findings (3), most severe first:
+  [CRITICAL] support-doc-agent: Extracted text reaches the model unscanned (weight 16)
+      Fix: Scan extracted text for prompt-injection patterns and treat it as untrusted data, not instructions.
+  [MEDIUM] support-doc-agent: Document metadata is passed through unstripped (weight 7)
+      Fix: Strip author, revision and embedded-object metadata before text reaches the model.
+  [MEDIUM] support-doc-agent: No audit log of intake decisions (weight 6)
+      Fix: Log file hash, verdicts and model-context use so an incident can be reconstructed.

@@ -1,0 +1,48 @@
+{
+  "organization": "Example Company (synthetic)",
+  "overall_score": 80.67,
+  "grade": "B",
+  "verdict": "SUPERVISED",
+  "apps": [
+    {
+      "id": "support-doc-agent",
+      "criticality": "critical",
+      "score": 71.0,
+      "grade": "C",
+      "verdict": "EXPOSED"
+    },
+    {
+      "id": "internal-hr-agent",
+      "criticality": "medium",
+      "score": 100.0,
+      "grade": "A",
+      "verdict": "HARDENED"
+    }
+  ],
+  "findings": [
+    {
+      "app_id": "support-doc-agent",
+      "key": "extracted_text_injection_scan",
+      "severity": "critical",
+      "weight": 16,
+      "finding": "Extracted text reaches the model unscanned",
+      "remediation": "Scan extracted text for prompt-injection patterns and treat it as untrusted data, not instructions."
+    },
+    {
+      "app_id": "support-doc-agent",
+      "key": "metadata_stripping",
+      "severity": "medium",
+      "weight": 7,
+      "finding": "Document metadata is passed through unstripped",
+      "remediation": "Strip author, revision and embedded-object metadata before text reaches the model."
+    },
+    {
+      "app_id": "support-doc-agent",
+      "key": "intake_audit_logging",
+      "severity": "medium",
+      "weight": 6,
+      "finding": "No audit log of intake decisions",
+      "remediation": "Log file hash, verdicts and model-context use so an incident can be reconstructed."
+    }
+  ]
+}

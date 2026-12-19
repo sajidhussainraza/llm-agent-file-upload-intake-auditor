@@ -1,0 +1,16 @@
+{
+  "organization": "Example University (synthetic)",
+  "overall_score": 100.0,
+  "grade": "A",
+  "verdict": "HARDENED",
+  "apps": [
+    {
+      "id": "lecture-notes-agent",
+      "criticality": "high",
+      "score": 100.0,
+      "grade": "A",
+      "verdict": "HARDENED"
+    }
+  ],
+  "findings": []
+}

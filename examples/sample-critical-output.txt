@@ -1,0 +1,26 @@
+LLM Agent File Upload Intake Security Auditor
+Organization: Example Startup (synthetic)
+Overall score: 0.00/100  Grade: F  Verdict: CRITICAL
+
+Apps:
+  public-chatbot [critical] 0/100 F CRITICAL
+
+Findings (9), most severe first:
+  [CRITICAL] public-chatbot: No malware scan before parsing (weight 18)
+      Fix: Scan every upload with an AV / sandbox verdict before any parser opens it.
+  [CRITICAL] public-chatbot: Extracted text reaches the model unscanned (weight 16)
+      Fix: Scan extracted text for prompt-injection patterns and treat it as untrusted data, not instructions.
+  [CRITICAL] public-chatbot: File type trusted from extension or MIME header (weight 16)
+      Fix: Validate magic bytes against an allowlist; never trust the filename or Content-Type.
+  [HIGH] public-chatbot: Document extraction runs unsandboxed (weight 12)
+      Fix: Parse documents in an isolated, network-denied sandbox with CPU and memory limits.
+  [HIGH] public-chatbot: No upload size or page-count limits (weight 10)
+      Fix: Cap file size, page count and extracted-token count to stop parser and cost exhaustion.
+  [HIGH] public-chatbot: Suspicious uploads are not quarantined (weight 8)
+      Fix: Quarantine flagged files for review instead of processing or silently dropping them.
+  [MEDIUM] public-chatbot: Document metadata is passed through unstripped (weight 7)
+      Fix: Strip author, revision and embedded-object metadata before text reaches the model.
+  [MEDIUM] public-chatbot: No per-user upload rate limit (weight 7)
+      Fix: Rate-limit uploads per user and alert on burst patterns.
+  [MEDIUM] public-chatbot: No audit log of intake decisions (weight 6)
+      Fix: Log file hash, verdicts and model-context use so an incident can be reconstructed.

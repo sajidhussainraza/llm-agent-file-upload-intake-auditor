@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <rect width="1280" height="320" fill="#0b1220"/>
+  <rect x="0" y="300" width="1280" height="20" fill="#0ea5e9"/>
+  <text x="640" y="140" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="#f8fafc" text-anchor="middle">LLM Agent File Upload</text>
+  <text x="640" y="205" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="#38bdf8" text-anchor="middle">Intake Security Auditor</text>
+  <text x="640" y="262" font-family="Arial, sans-serif" font-size="26" fill="#cbd5e1" text-anchor="middle">Cyber Legends | AI Security and Red Teaming | Lahore</text>
+</svg>

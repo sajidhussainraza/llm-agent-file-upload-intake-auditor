@@ -1,0 +1,10 @@
+app_id,key,severity,weight,finding,remediation
+public-chatbot,malware_scan_before_parse,critical,18,No malware scan before parsing,Scan every upload with an AV / sandbox verdict before any parser opens it.
+public-chatbot,extracted_text_injection_scan,critical,16,Extracted text reaches the model unscanned,"Scan extracted text for prompt-injection patterns and treat it as untrusted data, not instructions."
+public-chatbot,magic_byte_type_validation,critical,16,File type trusted from extension or MIME header,Validate magic bytes against an allowlist; never trust the filename or Content-Type.
+public-chatbot,sandboxed_extraction,high,12,Document extraction runs unsandboxed,"Parse documents in an isolated, network-denied sandbox with CPU and memory limits."
+public-chatbot,size_and_page_limits,high,10,No upload size or page-count limits,"Cap file size, page count and extracted-token count to stop parser and cost exhaustion."
+public-chatbot,quarantine_on_suspicion,high,8,Suspicious uploads are not quarantined,Quarantine flagged files for review instead of processing or silently dropping them.
+public-chatbot,metadata_stripping,medium,7,Document metadata is passed through unstripped,"Strip author, revision and embedded-object metadata before text reaches the model."
+public-chatbot,per_user_upload_rate_limit,medium,7,No per-user upload rate limit,Rate-limit uploads per user and alert on burst patterns.
+public-chatbot,intake_audit_logging,medium,6,No audit log of intake decisions,"Log file hash, verdicts and model-context use so an incident can be reconstructed."

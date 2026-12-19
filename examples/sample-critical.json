@@ -1,0 +1,18 @@
+{
+  "organization": "Example Startup (synthetic)",
+  "llm_apps": [
+    {
+      "id": "public-chatbot",
+      "criticality": "critical",
+      "malware_scan_before_parse": false,
+      "magic_byte_type_validation": false,
+      "extracted_text_injection_scan": false,
+      "sandboxed_extraction": false,
+      "size_and_page_limits": false,
+      "quarantine_on_suspicion": false,
+      "metadata_stripping": false,
+      "per_user_upload_rate_limit": false,
+      "intake_audit_logging": false
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "organization": "Example Startup (synthetic)",
+  "overall_score": 0.0,
+  "grade": "F",
+  "verdict": "CRITICAL",
+  "apps": [
+    {
+      "id": "public-chatbot",
+      "criticality": "critical",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": "CRITICAL"
+    }
+  ],
+  "findings": [
+    {
+      "app_id": "public-chatbot",
+      "key": "malware_scan_before_parse",
+      "severity": "critical",
+      "weight": 18,
+      "finding": "No malware scan before parsing",
+      "remediation": "Scan every upload with an AV / sandbox verdict before any parser opens it."
+    },
+    {
+      "app_id": "public-chatbot",
+      "key": "extracted_text_injection_scan",
+      "severity": "critical",
+      "weight": 16,
+      "finding": "Extracted text reaches the model unscanned",
+      "remediation": "Scan extracted text for prompt-injection patterns and treat it as untrusted data, not instructions."
+    },
+    {
+      "app_id": "public-chatbot",
+      "key": "magic_byte_type_validation",
+      "severity": "critical",
+      "weight": 16,
+      "finding": "File type trusted from extension or MIME header",
+      "remediation": "Validate magic bytes against an allowlist; never trust the filename or Content-Type."
+    },
+    {
+      "app_id": "public-chatbot",
+      "key": "sandboxed_extraction",
+      "severity": "high",
+      "weight": 12,
+      "finding": "Document extraction runs unsandboxed",
+      "remediation": "Parse documents in an isolated, network-denied sandbox with CPU and memory limits."
+    },
+    {
+      "app_id": "public-chatbot",
+      "key": "size_and_page_limits",
+      "severity": "high",
+      "weight": 10,
+      "finding": "No upload size or page-count limits",
+      "remediation": "Cap file size, page count and extracted-token count to stop parser and cost exhaustion."
+    },
+    {
+      "app_id": "public-chatbot",
+      "key": "quarantine_on_suspicion",
+      "severity": "high",
+      "weight": 8,
+      "finding": "Suspicious uploads are not quarantined",
+      "remediation": "Quarantine flagged files for review instead of processing or silently dropping them."
+    },
+    {
+      "app_id": "public-chatbot",
+      "key": "metadata_stripping",
+      "severity": "medium",
+      "weight": 7,
+      "finding": "Document metadata is passed through unstripped",
+      "remediation": "Strip author, revision and embedded-object metadata before text reaches the model."
+    },
+    {
+      "app_id": "public-chatbot",
+      "key": "per_user_upload_rate_limit",
+      "severity": "medium",
+      "weight": 7,
+      "finding": "No per-user upload rate limit",
+      "remediation": "Rate-limit uploads per user and alert on burst patterns."
+    },
+    {
+      "app_id": "public-chatbot",
+      "key": "intake_audit_logging",
+      "severity": "medium",
+      "weight": 6,
+      "finding": "No audit log of intake decisions",
+      "remediation": "Log file hash, verdicts and model-context use so an incident can be reconstructed."
+    }
+  ]
+}
